@@ -45,6 +45,12 @@ Generic Name <generic@example.com> <old@example.com>
 			wantName: "Later Name", wantEmail: "later@example.com",
 		},
 		{
+			title: "later full match with different name",
+			input: "First Name <first@example.com> Q <q@example.com>\nSecond Name <second@example.com> R <q@example.com>\n",
+			name:  "Q", email: "q@example.com",
+			wantName: "First Name", wantEmail: "first@example.com",
+		},
+		{
 			title: "unrelated entries do not override a match",
 			input: "Jane Doe <jane@example.com> <old@example.com>\nOther Name <other@example.com> <other-old@example.com>\n",
 			name:  "jane", email: "old@example.com",
