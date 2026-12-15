@@ -12,6 +12,10 @@ import (
 )
 
 func TestDuplicatePrecedence(t *testing.T) {
+	const sharedEmail = `Real Name <real@example.com> Team <shared@example.com>
+<canonical@example.com> <shared@example.com>
+Guest Name <guest@example.com> Visitor <elsewhere@example.com>
+`
 	cases := []struct {
 		title, input        string
 		name, email         string
@@ -49,6 +53,18 @@ Generic Name <generic@example.com> <old@example.com>
 			input: "First Name <first@example.com> Q <q@example.com>\nSecond Name <second@example.com> R <q@example.com>\n",
 			name:  "Q", email: "q@example.com",
 			wantName: "First Name", wantEmail: "first@example.com",
+		},
+		{
+			title: "shared email prefers name-specific entry",
+			input: sharedEmail,
+			name:  "team", email: "SHARED@EXAMPLE.COM",
+			wantName: "Real Name", wantEmail: "real@example.com",
+		},
+		{
+			title: "mismatched name falls back on shared email",
+			input: sharedEmail,
+			name:  "Other", email: "shared@example.com",
+			wantName: "Other", wantEmail: "canonical@example.com",
 		},
 		{
 			title: "unrelated entries do not override a match",
